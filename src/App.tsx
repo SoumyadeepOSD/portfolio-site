@@ -28,6 +28,7 @@ import {
 
 const links = {
   linkedin: 'https://www.linkedin.com/in/soumyadeep-das-bhowmick-01a882234',
+  linkedinCertifications: 'https://www.linkedin.com/in/soumyadeep-das-bhowmick-01a882234/details/certifications/',
   github: 'https://www.github.com/SoumyadeepOSD',
   portfolio: 'https://devnotify.vercel.app',
   hashnode: 'https://hashnode.com/@SoumyadeepOSD',
@@ -45,6 +46,8 @@ const projects = [
     description:
       'A GenAI platform for chemical research, combining 3D visualization, reaction generation, chat, and a virtual lab.',
     stack: ['Python', 'FastAPI', 'Next.js', 'Three.js'],
+    repository: 'https://github.com/SoumyadeepOSD/Biolysis-Frontend',
+    demo: 'https://biolysis-frontend.vercel.app',
     featured: true,
   },
   {
@@ -54,6 +57,8 @@ const projects = [
     description:
       'A shared workspace pairing text and drawing editors for developers and designers who need to think together.',
     stack: ['Next.js', 'Clerk', 'Shadcn', 'HyperUI'],
+    repository: 'https://github.com/SoumyadeepOSD/WorkStack',
+    demo: 'https://slate-sepia.vercel.app',
   },
   {
     number: '03',
@@ -62,6 +67,7 @@ const projects = [
     description:
       'A focused scanner experience with custom filters, cropping, page numbering, rotation, flash, and zoom.',
     stack: ['Flutter', 'Provider'],
+    repository: 'https://github.com/SoumyadeepOSD/docs-scanner',
   },
   {
     number: '04',
@@ -70,6 +76,8 @@ const projects = [
     description:
       'A blogging application with authentication, CRUD workflows, and a custom rich-text editor.',
     stack: ['Next.js', 'Clerk', 'Convex'],
+    repository: 'https://github.com/SoumyadeepOSD/BlogsBook',
+    demo: 'https://blogs-book-liart.vercel.app',
   },
 ];
 
@@ -101,17 +109,25 @@ const experience = [
 const skills = ['JavaScript', 'Python', 'React', 'Next.js', 'Node.js', 'Flutter', 'SQL', 'NoSQL'];
 
 const certifications = [
-  'Generative AI Fundamentals',
-  'Introduction to Generative AI',
-  'Encoder-Decoder Architecture',
-  'Attention Mechanism',
-  'Create Image Captioning Models',
+  { title: 'Generative AI Fundamentals', href: links.linkedinCertifications },
+  { title: 'Introduction to Generative AI', href: links.linkedinCertifications },
+  { title: 'Encoder-Decoder Architecture', href: links.linkedinCertifications },
+  { title: 'Attention Mechanism', href: links.linkedinCertifications },
+  { title: 'Create Image Captioning Models', href: links.linkedinCertifications },
 ];
 
 const awards = [
-  { title: 'SIH Internal Hackathon Winner', detail: '3rd among 150 teams · 2023' },
-  { title: 'GDSC Internal Hackathon Winner', detail: '7th among 21 teams · 2023' },
-  { title: '3× Hackathon Winner', detail: 'Public LinkedIn profile headline' },
+  {
+    title: 'SIH Internal Hackathon Winner',
+    detail: '3rd among 150 teams · 2023',
+    href: 'https://github.com/SoumyadeepOSD/SIH_2023_Project',
+  },
+  {
+    title: 'GDSC Internal Hackathon Winner',
+    detail: '7th among 21 teams · 2023',
+    href: 'https://github.com/SoumyadeepOSD/Hack_Hunger',
+  },
+  { title: '3× Hackathon Winner', detail: 'Public LinkedIn profile headline', href: links.linkedin },
 ];
 
 const publications = [
@@ -215,6 +231,22 @@ function App() {
                 <div className="tag-list">
                   {project.stack.map((item: string) => <span key={item}>{item}</span>)}
                 </div>
+                <div className="project-actions">
+                  {project.demo && (
+                    <a className="project-action" href={project.demo} target="_blank" rel="noreferrer">
+                      <ExternalLink size={14} />Live demo
+                    </a>
+                  )}
+                  <a
+                    className="project-action"
+                    href={project.repository}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.title} source on GitHub`}
+                  >
+                    <Github size={14} />Source
+                  </a>
+                </div>
               </article>
             ))}
           </div>
@@ -279,9 +311,9 @@ function App() {
             <article className="badge-column">
               <div className="badge-column-heading"><BadgeCheck size={20} /><span><small>Certifications</small><strong>Google Cloud Skills Boost</strong></span></div>
               <div className="badge-list">
-                {certifications.map((certification: string) => (
-                  <a className="badge-item" href={links.linkedin} target="_blank" rel="noreferrer" key={certification}>
-                    <span className="badge-seal">GC</span><span>{certification}</span><ExternalLink size={14} />
+                {certifications.map((certification) => (
+                  <a className="badge-item" href={certification.href} target="_blank" rel="noreferrer" key={certification.title}>
+                    <span className="badge-seal">GC</span><span>{certification.title}</span><ExternalLink size={14} />
                   </a>
                 ))}
               </div>
@@ -290,7 +322,7 @@ function App() {
               <div className="badge-column-heading"><Medal size={20} /><span><small>Awards</small><strong>Competitive builds</strong></span></div>
               <div className="badge-list">
                 {awards.map((award) => (
-                  <a className="badge-item" href={award.title.startsWith('3×') ? links.linkedin : links.resume} target="_blank" rel="noreferrer" key={award.title}>
+                  <a className="badge-item" href={award.href} target="_blank" rel="noreferrer" key={award.title}>
                     <span className="badge-seal badge-seal-warm">AW</span><span><strong>{award.title}</strong><small>{award.detail}</small></span><ExternalLink size={14} />
                   </a>
                 ))}

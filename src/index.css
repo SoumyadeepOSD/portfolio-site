@@ -93,7 +93,7 @@ h1 em, h2 em { color: var(--primary-500); font-family: 'Playfair Display', serif
 h2 { color: var(--ink-100); font-size: clamp(33px, 4vw, 52px); font-weight: 600; letter-spacing: -0.075em; line-height: 1; }
 .section-heading > p { max-width: 290px; margin-bottom: 3px; color: var(--ink-500); font-size: 12px; line-height: 1.7; }
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.project-card { min-height: 310px; padding: 25px; border: 1px solid var(--line); background: rgba(17, 21, 22, 0.76); position: relative; transition: transform 220ms ease, border-color 220ms ease, background 220ms ease; }
+.project-card { display: flex; flex-direction: column; min-height: 310px; padding: 25px; border: 1px solid var(--line); background: rgba(17, 21, 22, 0.76); position: relative; transition: transform 220ms ease, border-color 220ms ease, background 220ms ease; }
 .project-card:hover { border-color: rgba(84, 193, 173, 0.46); transform: translateY(-4px); background: rgba(21, 34, 34, 0.86); }
 .project-card.featured { min-height: 380px; grid-row: span 2; background: linear-gradient(145deg, rgba(26, 68, 65, 0.83), rgba(16, 28, 28, 0.86)); }
 .project-topline { display: flex; align-items: center; justify-content: space-between; color: var(--ink-500); font-family: 'DM Mono', monospace; font-size: 10px; }
@@ -105,6 +105,9 @@ h2 { color: var(--ink-100); font-size: clamp(33px, 4vw, 52px); font-weight: 600;
 .project-card p { max-width: 470px; margin-top: 13px; color: var(--ink-300); font-size: 12px; line-height: 1.75; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 23px; }
 .tag-list span, .skill-list span { border: 1px solid var(--line); padding: 6px 8px; color: var(--ink-300); font-family: 'DM Mono', monospace; font-size: 9px; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 20px; }
+.project-action { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-300); font-family: 'DM Mono', monospace; font-size: 9px; transition: color 180ms ease; }
+.project-action:hover { color: var(--primary-300); }
 .project-card.featured .project-icon { margin-top: 88px; width: 52px; height: 52px; color: var(--accent-500); border-color: rgba(229, 167, 104, 0.36); }
 .project-card.featured .project-label { margin-top: 25px; }
 .project-card.featured h3 { font-size: 43px; }
