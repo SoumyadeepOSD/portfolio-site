@@ -20,7 +20,6 @@ import {
   Quote,
   Search,
   Sparkles,
-  Terminal,
   Trophy,
   Youtube,
   X,
@@ -30,7 +29,6 @@ const links = {
   linkedin: 'https://www.linkedin.com/in/soumyadeep-das-bhowmick-01a882234',
   linkedinCertifications: 'https://www.linkedin.com/in/soumyadeep-das-bhowmick-01a882234/details/certifications/',
   github: 'https://www.github.com/SoumyadeepOSD',
-  portfolio: 'https://devnotify.vercel.app',
   hashnode: 'https://hashnode.com/@SoumyadeepOSD',
   youtube: 'https://www.youtube.com/@Open-Container',
   researchgate: 'https://www.researchgate.net/publication/396476773_A_Comparative_Study_Between_VGG-19_and_AlexNet_on_Leukemia_Cancer_Cell_Detection',
@@ -289,9 +287,6 @@ function App() {
             </a>
             <a className="proof-link" href={links.linkedin} target="_blank" rel="noreferrer">
               <span className="proof-icon"><Linkedin size={19} /></span><span><strong>LinkedIn</strong><small>Experience &amp; professional profile</small></span><ExternalLink size={16} />
-            </a>
-            <a className="proof-link" href={links.portfolio} target="_blank" rel="noreferrer">
-              <span className="proof-icon"><Terminal size={19} /></span><span><strong>Previous portfolio</strong><small>devnotify.vercel.app</small></span><ExternalLink size={16} />
             </a>
           </div>
         </section>
